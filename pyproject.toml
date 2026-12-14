@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-skill-doctor"
+version = "0.1.0"
+description = "Zero-dependency CLI and library to diagnose, lint, and audit MCP server configurations and Agent Skills (SKILL.md)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "dongdt3011-web" },
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "agent-skills",
+  "skill-md",
+  "linter",
+  "diagnostics",
+  "sarif",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+mcp-skill-doctor = "mcp_skill_doctor.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/dongdt3011-web/mcp-skill-doctor"
+Repository = "https://github.com/dongdt3011-web/mcp-skill-doctor"
+Issues = "https://github.com/dongdt3011-web/mcp-skill-doctor/issues"
+Changelog = "https://github.com/dongdt3011-web/mcp-skill-doctor/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,6 @@
+{
+  "exclude": [
+    "examples/broken-workspace"
+  ],
+  "ignore": []
+}
