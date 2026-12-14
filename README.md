@@ -211,6 +211,26 @@ git push
 
 ---
 
+## Pre-commit hook
+
+Install [pre-commit](https://pre-commit.com/#install), then add this entry to
+`.pre-commit-config.yaml` in your project. Replace the example revision with
+a tag or commit SHA that contains `.pre-commit-hooks.yaml`.
+
+```yaml
+repos:
+  - repo: https://github.com/dongdt3011-web/mcp-skill-doctor
+    rev: REPLACE_WITH_TAG_OR_COMMIT
+    hooks:
+      - id: mcp-skill-doctor
+```
+
+Run `pre-commit install` to enable it for future commits, or use
+`pre-commit run mcp-skill-doctor --all-files` for an initial check. The hook
+runs a workspace scan when a staged MCP JSON file or `SKILL.md` matches the
+hook filter. It respects the workspace's `.mcp-doctor.json` configuration and
+skips runtime checks, so the configured MCP commands need not be installed.
+
 ## Development & Testing
 
 ```bash
