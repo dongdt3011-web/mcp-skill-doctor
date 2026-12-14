@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a bug, false positive, or CLI issue in mcp-skill-doctor
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Please redact any real API keys, tokens, internal hostnames, or personal filesystem paths before submitting.
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise summary of what happened and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Command & Steps to Reproduce
+      description: Exact CLI command, flags, and minimal redacted config or SKILL.md snippet.
+      placeholder: |
+        mcp-skill-doctor scan path/to/workspace --no-runtime-checks
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Actual Output / Exit Code
+      description: Paste redacted CLI output (text, JSON, or SARIF excerpt) and exit code.
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: mcp-skill-doctor Version
+      description: Output of `mcp-skill-doctor --version`.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: python-version
+    attributes:
+      label: Python Version
+      options:
+        - "3.9"
+        - "3.10"
+        - "3.11"
+        - "3.12"
+        - "3.13"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true

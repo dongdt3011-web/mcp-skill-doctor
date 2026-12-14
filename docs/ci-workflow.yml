@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  test-and-scan:
+    name: Test & Scan (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and test runner
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest
+
+      - name: Run unit test suite
+        run: pytest -v
+
+      - name: Dogfood scan on repository root
+        run: mcp-skill-doctor scan . --no-runtime-checks
+
+      - name: Scan valid workspace example
+        run: mcp-skill-doctor scan examples/valid-workspace --no-runtime-checks
+
+      - name: Generate and validate SARIF 2.1.0 output
+        run: |
+          mcp-skill-doctor scan . --no-runtime-checks --format sarif > mcp-skill-doctor.sarif
+          python -c "import json; doc = json.load(open('mcp-skill-doctor.sarif', encoding='utf-8')); assert doc.get('version') == '2.1.0'"
+
+      - name: Upload SARIF artifact
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mcp-skill-doctor-sarif
+          path: mcp-skill-doctor.sarif
+          if-no-files-found: error
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: matrix.python-version == '3.12' && github.event_name == 'push'
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: mcp-skill-doctor.sarif

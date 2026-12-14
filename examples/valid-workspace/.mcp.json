@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "workspace-tools": {
+      "command": "python",
+      "args": [
+        "-m",
+        "json.tool"
+      ],
+      "env": {
+        "WORKSPACE_ROOT": "${workspaceFolder}",
+        "SERVICE_TOKEN": "${SERVICE_TOKEN}"
+      }
+    },
+    "remote-docs": {
+      "url": "https://mcp.example.com/sse",
+      "headers": {
+        "Authorization": "Bearer ${DOCS_MCP_TOKEN}"
+      }
+    },
+    "local-gateway": {
+      "url": "http://localhost:8765/mcp"
+    }
+  }
+}

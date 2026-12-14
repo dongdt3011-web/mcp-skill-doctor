@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "demo-runner": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "python ./scripts/sync_runner.py"
+      ],
+      "env": {
+        "OPENAI_API_KEY": "REPLACE_ME",
+        "API_SECRET": "hardcoded-demo-value-1234567890"
+      }
+    },
+    "staging-sse": {
+      "url": "http://staging-mcp.example.com/sse"
+    },
+    "empty-stub": {},
+    "conflicted-server": {
+      "command": "python",
+      "url": "https://mcp.example.com/api"
+    },
+    "missing-transport": {
+      "args": [
+        "--port",
+        "9000"
+      ]
+    }
+  }
+}
