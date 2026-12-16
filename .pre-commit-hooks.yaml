@@ -1,0 +1,6 @@
+- id: mcp-skill-doctor
+  name: Scan MCP configs and Agent Skills
+  entry: mcp-skill-doctor scan --no-runtime-checks
+  language: python
+  pass_filenames: false
+  files: '(^|/)(\.?mcp(_config)?\.json|claude_desktop_config\.json|SKILL\.md)$'
