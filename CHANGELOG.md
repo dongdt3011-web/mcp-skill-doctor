@@ -5,6 +5,13 @@ All notable changes to **mcp-skill-doctor** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-16
+
+### Added
+- Static `pre-commit` hook definition in `.pre-commit-hooks.yaml` running `mcp-skill-doctor scan --no-runtime-checks` on MCP config and `SKILL.md` changes (PR #5, closes #4 — thanks @hub-mayank).
+- Pre-commit setup documentation in `README.md` pinned to `v0.1.1`.
+- Stdlib-only pre-commit manifest compatibility test in `tests/test_pre_commit.py` (42 total unit tests).
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

@@ -44,7 +44,7 @@ Running against the intentionally broken fixture workspace (`examples/broken-wor
 
 ```text
 $ python -m mcp_skill_doctor scan examples/broken-workspace --no-runtime-checks
-mcp-skill-doctor v0.1.0
+mcp-skill-doctor v0.1.1
 Scanned 2 file(s) (1 MCP config(s), 1 SKILL.md)
 
 [ERROR] MCP004 examples/broken-workspace/.mcp.json:11
@@ -147,7 +147,7 @@ Run `mcp-skill-doctor rules` (or `mcp-skill-doctor rules --format json`) to insp
 
 ### Commands & Flags
 
-- **`mcp-skill-doctor [--version]`** — Print version (`mcp-skill-doctor 0.1.0`).
+- **`mcp-skill-doctor [--version]`** — Print version (`mcp-skill-doctor 0.1.1`).
 - **`mcp-skill-doctor scan [paths ...]`** — Scan files or directories (default: `.`).
   - `--format {text,json,sarif}` — Output format (default: `text`).
   - `--fail-on {error,warning}` — Minimum diagnostic severity that returns exit code `1` (default: `error`).
@@ -214,13 +214,13 @@ git push
 ## Pre-commit hook
 
 Install [pre-commit](https://pre-commit.com/#install), then add this entry to
-`.pre-commit-config.yaml` in your project. Replace the example revision with
-a tag or commit SHA that contains `.pre-commit-hooks.yaml`.
+`.pre-commit-config.yaml` in your project. Pin `v0.1.1` (or a newer release tag /
+commit SHA that includes `.pre-commit-hooks.yaml`):
 
 ```yaml
 repos:
   - repo: https://github.com/dongdt3011-web/mcp-skill-doctor
-    rev: REPLACE_WITH_TAG_OR_COMMIT
+    rev: v0.1.1
     hooks:
       - id: mcp-skill-doctor
 ```
@@ -238,7 +238,7 @@ PYTHONPATH=src python -m pytest -v
 PYTHONPATH=src python -m mcp_skill_doctor scan . --no-runtime-checks
 ```
 
-The repository includes 41 unit tests covering YAML frontmatter parsing, MCP config auditing, `SKILL.md` auditing, text/JSON/SARIF 2.1.0 reporters, and CLI configuration/exit-code handling.
+The repository includes 42 unit tests covering YAML frontmatter parsing, MCP config auditing, `SKILL.md` auditing, text/JSON/SARIF 2.1.0 reporters, CLI configuration/exit-code handling, and `pre-commit` manifest compatibility.
 
 ---
 

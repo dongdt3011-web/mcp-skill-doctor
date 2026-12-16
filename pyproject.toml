@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mcp-skill-doctor"
-version = "0.1.0"
+version = "0.1.1"
 description = "Zero-dependency CLI and library to diagnose, lint, and audit MCP server configurations and Agent Skills (SKILL.md)."
 readme = "README.md"
 license = { text = "MIT" }

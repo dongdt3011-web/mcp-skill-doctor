@@ -61,7 +61,7 @@ def test_render_text_with_findings_and_clean_report() -> None:
 def test_render_json_payload_structure() -> None:
     parsed = json.loads(render_json(_sample_report(), fail_on="error"))
     assert parsed["tool"] == "mcp-skill-doctor"
-    assert parsed["version"] == "0.1.0"
+    assert parsed["version"] == "0.1.1"
     assert parsed["summary"]["errors"] == 1
     assert parsed["summary"]["warnings"] == 1
     assert parsed["summary"]["total"] == 2
@@ -78,7 +78,7 @@ def test_render_sarif_2_1_0_schema_compliance() -> None:
     run = sarif["runs"][0]
     driver = run["tool"]["driver"]
     assert driver["name"] == "mcp-skill-doctor"
-    assert driver["version"] == "0.1.0"
+    assert driver["version"] == "0.1.1"
     assert len(driver["rules"]) == 19
 
     results = run["results"]

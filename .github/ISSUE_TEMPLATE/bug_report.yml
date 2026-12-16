@@ -34,7 +34,7 @@ body:
     attributes:
       label: mcp-skill-doctor Version
       description: Output of `mcp-skill-doctor --version`.
-      placeholder: "0.1.0"
+      placeholder: "0.1.1"
     validations:
       required: true
   - type: dropdown

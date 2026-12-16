@@ -15,7 +15,7 @@ from .reporters import format_report, render_rules_json, render_rules_text
 from .rules import list_rules
 from .skill_auditor import audit_skill_file, discover_skill_files
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 DEFAULT_CONFIG_FILENAME = ".mcp-doctor.json"
 DEFAULT_CONFIG_CONTENT = {

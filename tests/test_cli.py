@@ -18,7 +18,7 @@ def _write(path: Path, content: str) -> Path:
 
 def test_cli_version_and_rules(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["--version"]) == 0
-    assert "0.1.0" in capsys.readouterr().out
+    assert "0.1.1" in capsys.readouterr().out
 
     assert main(["rules"]) == 0
     rules_text = capsys.readouterr().out

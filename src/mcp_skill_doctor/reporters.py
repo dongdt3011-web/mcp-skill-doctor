@@ -9,7 +9,7 @@ from .models import Diagnostic, RuleDefinition, ScanReport, Severity
 from .rules import list_rules
 
 TOOL_NAME = "mcp-skill-doctor"
-TOOL_VERSION = "0.1.0"
+TOOL_VERSION = "0.1.1"
 TOOL_INFO_URI = "https://github.com/dongdt3011-web/mcp-skill-doctor"
 SARIF_SCHEMA_URI = "https://json.schemastore.org/sarif-2.1.0.json"
 

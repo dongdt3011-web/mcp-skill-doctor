@@ -10,7 +10,7 @@ from .reporters import format_report, render_json, render_sarif, render_text
 from .rules import RULES, get_rule, list_rules
 from .skill_auditor import audit_skill_file, discover_skill_files
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "__version__",
