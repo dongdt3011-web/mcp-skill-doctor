@@ -26,7 +26,7 @@ def test_cli_version_and_rules(capsys: pytest.CaptureFixture[str]) -> None:
 
     assert main(["rules", "--format", "json"]) == 0
     rules_json = json.loads(capsys.readouterr().out)
-    assert rules_json["count"] == 19
+    assert rules_json["count"] == 20
 
 
 def test_cli_init_config_lifecycle(tmp_path: Path) -> None:

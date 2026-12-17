@@ -79,7 +79,7 @@ def test_render_sarif_2_1_0_schema_compliance() -> None:
     driver = run["tool"]["driver"]
     assert driver["name"] == "mcp-skill-doctor"
     assert driver["version"] == "0.1.1"
-    assert len(driver["rules"]) == 19
+    assert len(driver["rules"]) == 20
 
     results = run["results"]
     assert len(results) == 2
@@ -93,14 +93,14 @@ def test_render_sarif_2_1_0_schema_compliance() -> None:
     assert loc["region"]["startColumn"] == 5
 
 
-def test_rules_reporters_contain_all_19_rules() -> None:
+def test_rules_reporters_contain_all_20_rules() -> None:
     rules = list_rules()
-    assert len(rules) == 19
+    assert len(rules) == 20
     text = render_rules_text(rules)
     parsed = json.loads(render_rules_json(rules))
-    assert parsed["count"] == 19
+    assert parsed["count"] == 20
     ids = {r["rule_id"] for r in parsed["rules"]}
-    expected = {f"MCP{i:03d}" for i in range(1, 11)} | {f"SKL{i:03d}" for i in range(1, 10)}
+    expected = {f"MCP{i:03d}" for i in range(1, 12)} | {f"SKL{i:03d}" for i in range(1, 10)}
     assert ids == expected
     for rid in expected:
         assert rid in text

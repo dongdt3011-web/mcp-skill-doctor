@@ -398,7 +398,7 @@ def audit_mcp_file(
             for suffix in (".exe", ".cmd", ".bat"):
                 if base_cmd.endswith(suffix):
                     base_cmd = base_cmd[: -len(suffix)]
-            arg_list = [str(a) for a in args] if isinstance(args, list) else []
+            arg_list = [a for a in args if isinstance(a, str)] if isinstance(args, list) else []
             if server_cfg.get("shell") is True or (
                 base_cmd in _SHELL_COMMANDS
                 and any(a.strip().lower() in _SHELL_EXEC_FLAGS for a in arg_list)
@@ -438,13 +438,26 @@ def audit_mcp_file(
                         )
                     )
 
+        def report_non_string(field: str, line: Optional[int]) -> None:
+            diagnostics.append(
+                _make_diag(
+                    "MCP011",
+                    f"Server '{server_name}' requires a string for {field}.",
+                    rel_path,
+                    line=line,
+                )
+            )
+
         # Args checks: secrets, missing scripts, relative paths.
         if isinstance(args, list):
             expect_secret_value = False
-            for idx, raw_arg in enumerate(args):
-                arg_str = str(raw_arg)
+            for idx, arg_str in enumerate(args):
                 arg_line = line_map.get(srv_path + ("args", str(idx)), line_map.get(srv_path + ("args",), srv_line))
 
+                if not isinstance(arg_str, str):
+                    report_non_string(f"args[{idx}]", arg_line)
+                    expect_secret_value = False
+                    continue
                 if expect_secret_value:
                     expect_secret_value = False
                     if not is_env_reference(arg_str) and not is_placeholder_value(arg_str):
@@ -518,8 +531,11 @@ def audit_mcp_file(
         # Env checks: MCP004 hardcoded secrets & MCP008 placeholders.
         if isinstance(env, dict):
             for env_key, env_val in env.items():
-                val_str = "" if env_val is None else str(env_val)
                 env_line = line_map.get(srv_path + ("env", env_key), line_map.get(srv_path + ("env",), srv_line))
+                if not isinstance(env_val, str):
+                    report_non_string(f"env[{env_key!r}]", env_line)
+                    continue
+                val_str = env_val
                 if is_env_reference(val_str):
                     continue
                 token_kind = match_known_token(val_str)
@@ -556,11 +572,14 @@ def audit_mcp_file(
         # Headers checks: MCP004 hardcoded secrets & MCP008 placeholders.
         if isinstance(headers, dict):
             for hdr_key, hdr_val in headers.items():
-                val_str = "" if hdr_val is None else str(hdr_val)
                 hdr_line = line_map.get(
                     srv_path + ("headers", hdr_key),
                     line_map.get(srv_path + ("headers",), srv_line),
                 )
+                if not isinstance(hdr_val, str):
+                    report_non_string(f"headers[{hdr_key!r}]", hdr_line)
+                    continue
+                val_str = hdr_val
                 if is_env_reference(val_str):
                     continue
                 token_kind = match_known_token(val_str)
