@@ -1,6 +1,6 @@
 # mcp-skill-doctor
 
-**Zero-dependency Python CLI and library that diagnoses, lints, and audits Model Context Protocol (MCP) server configurations and Agent Skills (`SKILL.md`) across 19 built-in rules — catching leaked secrets, broken paths, invalid frontmatter, and risky transports locally or in CI.**
+**Zero-dependency Python CLI and library that diagnoses, lints, and audits Model Context Protocol (MCP) server configurations and Agent Skills (`SKILL.md`) across 20 built-in rules — catching leaked secrets, broken paths, invalid frontmatter, and risky transports locally or in CI.**
 
 ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -108,11 +108,11 @@ Summary: 6 error(s), 8 warning(s), 0 info(s) across 2 file(s) - FAILED (fail-on:
 
 ---
 
-## Diagnostic Rules (19 Built-In)
+## Diagnostic Rules (20 Built-In)
 
 Run `mcp-skill-doctor rules` (or `mcp-skill-doctor rules --format json`) to inspect all rules locally.
 
-### MCP Configuration Rules (`MCP001`–`MCP010`)
+### MCP Configuration Rules (`MCP001`–`MCP011`)
 
 | Rule ID | Severity | Category | Summary |
 | ------- | -------- | -------- | ------- |
@@ -126,6 +126,7 @@ Run `mcp-skill-doctor rules` (or `mcp-skill-doctor rules --format json`) to insp
 | `MCP008` | `warning` | `mcp` | Placeholder or empty sensitive value (`REPLACE_ME`, `YOUR_API_KEY`, `<TOKEN>`) |
 | `MCP009` | `warning` | `mcp` | Non-portable relative path in `command` or `args` |
 | `MCP010` | `warning` | `mcp` | Insecure non-localhost `http://` URL or risky shell invocation |
+| `MCP011` | `error` | `mcp` | Non-string argument, environment value or header value |
 
 ### Agent Skill Rules (`SKL001`–`SKL009`)
 
@@ -155,7 +156,7 @@ Run `mcp-skill-doctor rules` (or `mcp-skill-doctor rules --format json`) to insp
   - `--config FILE` — Path to `.mcp-doctor.json` (auto-discovered from target root / cwd when omitted).
   - `--no-runtime-checks` — Skip `PATH` and local script existence checks (`MCP005`, `MCP006`) for offline CI linting.
   - `--only {mcp,skills}` — Restrict scan to only MCP config files or only `SKILL.md` files.
-- **`mcp-skill-doctor rules [--format {text,json}]`** — List all 19 built-in rules (default: `text`).
+- **`mcp-skill-doctor rules [--format {text,json}]`** — List all 20 built-in rules (default: `text`).
 - **`mcp-skill-doctor init-config [--output OUTPUT] [--force]`** — Create a starter `.mcp-doctor.json` file (default output: `.mcp-doctor.json`).
 
 ### Exit Codes

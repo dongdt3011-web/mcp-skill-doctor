@@ -1,4 +1,4 @@
-"""Unit tests for MCP configuration discovery and MCP001-MCP010 rules."""
+"""Unit tests for MCP configuration discovery and MCP001-MCP011 rules."""
 
 from __future__ import annotations
 
@@ -219,3 +219,34 @@ def test_discover_mcp_configs_skips_ignored_dirs_but_finds_editor_dirs(tmp_path:
         ".vscode/mcp.json",
         "sub/claude_desktop_config.json",
     ]
+
+
+def test_mcp011_non_string_entries_report_lines_without_values(tmp_path: Path) -> None:
+    cfg = _write(tmp_path / ".mcp.json", """{
+  "mcpServers": {
+    "local": {
+      "command": "python",
+      "args": ["--token",
+        123,
+        "ok",
+        null],
+      "env": {
+        "MODE": true,
+        "OTHER": ["private-value"],
+        "PORT": "123"
+      }
+    },
+    "remote": {
+      "url": "https://example.org/mcp",
+      "headers": {
+        "X-Count": {"nested": "private-value"},
+        "X-Flag": "true"
+      }
+    }
+  }
+}""")
+    diags = audit_mcp_file(cfg, runtime_checks=False, base_dir=tmp_path)
+    assert [(d.rule_id, d.line) for d in diags] == [
+        ("MCP011", line) for line in (6, 8, 10, 11, 18)
+    ]
+    assert all("private-value" not in d.message for d in diags)

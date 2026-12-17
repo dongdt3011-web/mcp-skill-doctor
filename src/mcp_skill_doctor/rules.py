@@ -1,4 +1,4 @@
-"""Diagnostic rule registry for mcp-skill-doctor (MCP001-MCP010, SKL001-SKL009)."""
+"""Diagnostic rule registry for mcp-skill-doctor (MCP001-MCP011, SKL001-SKL009)."""
 
 from __future__ import annotations
 
@@ -86,6 +86,14 @@ _RULE_LIST: List[RuleDefinition] = [
         title="Insecure HTTP URL or risky shell invocation",
         description="Server uses unencrypted non-localhost 'http://' transport or invokes a shell with inline command execution.",
         help_text="Use 'https://' for remote endpoints (localhost excepted) and invoke the target binary directly without a shell wrapper.",
+    ),
+    RuleDefinition(
+        rule_id="MCP011",
+        severity=Severity.ERROR,
+        category="mcp",
+        title="Non-string server argument or value",
+        description="Each argument and each environment or header value must be a string.",
+        help_text="Use JSON strings for entries in 'args', 'env' and 'headers'.",
     ),
     RuleDefinition(
         rule_id="SKL001",
