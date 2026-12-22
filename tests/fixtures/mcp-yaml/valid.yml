@@ -1,0 +1,14 @@
+---
+mcpServers:
+  "local server":
+    command: uvx
+    args:
+      - "--from"
+      - 'sample#inventory'
+      - sample-mcp
+    env:
+      API_KEY: "${INVENTORY_API_KEY}"
+  remote:
+    url: https://example.com/mcp#inventory
+    headers: {}
+...

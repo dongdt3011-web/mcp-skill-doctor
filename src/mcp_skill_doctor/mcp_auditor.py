@@ -20,12 +20,15 @@ from ._utils import (
     iter_walk_files,
     match_known_token,
 )
+from .mcp_yaml import YamlConfigError, parse_mcp_yaml
 from .models import Diagnostic
 from .rules import RULES
 
 MCP_CONFIG_FILENAMES = frozenset(
     {
         "mcp.json",
+        "mcp.yaml",
+        "mcp.yml",
         ".mcp.json",
         "mcp_config.json",
         "claude_desktop_config.json",
@@ -263,8 +266,24 @@ def audit_mcp_file(
             )
         ]
 
+    is_yaml = path.suffix.lower() in {".yaml", ".yml"}
+    object_type = "YAML mapping" if is_yaml else "JSON object"
     try:
-        data = json.loads(raw_text)
+        if is_yaml:
+            data, line_map = parse_mcp_yaml(raw_text)
+        else:
+            data = json.loads(raw_text)
+            line_map = _index_json_lines(raw_text)
+    except YamlConfigError as exc:
+        return [
+            _make_diag(
+                "MCP001",
+                f"Invalid or unsupported YAML at line {exc.line}, column {exc.column}: {exc}",
+                rel_path,
+                line=exc.line,
+                column=exc.column,
+            )
+        ]
     except json.JSONDecodeError as exc:
         return [
             _make_diag(
@@ -280,13 +299,12 @@ def audit_mcp_file(
         return [
             _make_diag(
                 "MCP002",
-                "MCP config root must be a JSON object containing 'mcpServers' or 'servers'.",
+                f"MCP config root must be a {object_type} containing 'mcpServers' or 'servers'.",
                 rel_path,
                 line=1,
             )
         ]
 
-    line_map = _index_json_lines(raw_text)
     container_key: Optional[str] = None
     for candidate_key in ("mcpServers", "servers"):
         if candidate_key in data:
@@ -308,7 +326,7 @@ def audit_mcp_file(
         return [
             _make_diag(
                 "MCP002",
-                f"'{container_key}' must be a JSON object mapping server names to configurations.",
+                f"'{container_key}' must be a {object_type} mapping server names to configurations.",
                 rel_path,
                 line=line_map.get((container_key,), 1),
             )
@@ -325,7 +343,7 @@ def audit_mcp_file(
             diagnostics.append(
                 _make_diag(
                     "MCP003",
-                    f"Server '{server_name}' must be a JSON object with 'command' or 'url'.",
+                    f"Server '{server_name}' must be a {object_type} with 'command' or 'url'.",
                     rel_path,
                     line=srv_line,
                 )

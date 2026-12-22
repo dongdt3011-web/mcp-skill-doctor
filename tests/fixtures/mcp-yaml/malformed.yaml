@@ -1,0 +1,3 @@
+servers:
+  sample:
+    command: "unterminated
