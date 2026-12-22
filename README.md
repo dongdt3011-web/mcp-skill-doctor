@@ -116,7 +116,7 @@ Run `mcp-skill-doctor rules` (or `mcp-skill-doctor rules --format json`) to insp
 
 | Rule ID | Severity | Category | Summary |
 | ------- | -------- | -------- | ------- |
-| `MCP001` | `error` | `mcp` | Invalid JSON syntax (with line and column) |
+| `MCP001` | `error` | `mcp` | Unreadable config or invalid JSON or YAML syntax (with line and column) |
 | `MCP002` | `error` | `mcp` | Missing or invalid servers container (`mcpServers` / `servers`) |
 | `MCP003` | `error` | `mcp` | Missing server transport (`command` and `url`) |
 | `MCP004` | `error` | `mcp` | Hardcoded secret or credential (`env`, `args`, `headers`, `url`) |
@@ -169,8 +169,22 @@ Run `mcp-skill-doctor rules` (or `mcp-skill-doctor rules --format json`) to insp
 ### Auto-Discovery & Configuration (`.mcp-doctor.json`)
 
 When scanning directories, `mcp-skill-doctor` automatically skips `.git`, `node_modules`, `.venv`, and `__pycache__`, and discovers:
-- **MCP configs**: `mcp.json`, `.mcp.json`, `mcp_config.json`, `claude_desktop_config.json` (including nested paths such as `.cursor/mcp.json` and `.vscode/mcp.json`)
+- **MCP configs**: `mcp.json`, `.mcp.json`, `mcp_config.json`, `claude_desktop_config.json` (including nested paths such as `.cursor/mcp.json` and `.vscode/mcp.json`); YAML files named `mcp.yaml` or `mcp.yml`
 - **Agent Skills**: `SKILL.md`
+
+YAML inventories use the same `mcpServers` or `servers` root as JSON. The built-in parser supports
+one block-style document with nested mappings, scalar lists (block or inline),
+plain or quoted scalars, and comments. Use JSON for configs requiring anchors,
+aliases, tags, multiline scalars, or nonempty inline mappings.
+
+~~~yaml
+mcpServers:
+  inventory:
+    command: uvx
+    args: ["--from", "sample-inventory", "inventory-mcp"]
+  remote:
+    url: https://example.com/mcp
+~~~
 
 You can generate a starter config with `mcp-skill-doctor init-config`:
 
@@ -227,7 +241,7 @@ repos:
 
 Run `pre-commit install` to enable it for future commits, or use
 `pre-commit run mcp-skill-doctor --all-files` for an initial check. The hook
-runs a workspace scan when a staged MCP JSON file or `SKILL.md` matches the
+runs a workspace scan when a staged MCP JSON or YAML file or `SKILL.md` matches the
 hook filter. It respects the workspace's `.mcp-doctor.json` configuration and
 skips runtime checks, so the configured MCP commands need not be installed.
 
